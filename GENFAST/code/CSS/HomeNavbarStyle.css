@@ -1,0 +1,297 @@
+/* Using the font from your login page for consistency */
+@import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+}
+
+/*
+--- 1. NAVBAR STYLING ---
+*/
+.navbar {
+    position: fixed; /* Sticks to the top */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    background-color: transparent; /* STARTS TRANSPARENT */
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* This class is ADDED BY JAVASCRIPT ON SCROLL */
+.navbar.scrolled {
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo img {
+    height: 40px; /* Adjust as needed */
+    width: auto;
+}
+
+/* Hamburger Menu (Mobile Only) */
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    /* Start with white icon for transparent state */
+    color: #fff;
+    z-index: 1001; /* Above the nav-menu */
+}
+
+/* Change hamburger color when navbar is scrolled */
+.navbar.scrolled .menu-toggle {
+    color: #333;
+}
+
+/* Container for links, search, and button */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Navigation Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.3s ease;
+    padding-bottom: 5px; /* For the underline effect */
+    position: relative;
+    /* Start with white links */
+    color: #fff;
+}
+
+/* Change link color when navbar is scrolled */
+.navbar.scrolled .nav-links a {
+    color: #333;
+}
+
+/* Cool underline hover effect */
+.nav-links a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #FFD200; /* Your theme color */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: width 0.3s ease-in-out;
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+/* On scrolled bg, use hover color from prototype */
+.navbar.scrolled .nav-links a:hover {
+    color: #FFD200;
+}
+
+
+/* Search Bar */
+.nav-search {
+    display: flex;
+    border: 1px solid #fff; /* White border */
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.2); /* Slight transparent bg */
+    transition: border-color 0.4s, background-color 0.4s;
+}
+.navbar.scrolled .nav-search {
+    border-color: #ccc; /* Grey border on scroll */
+    background-color: #f1f1f1;
+}
+
+.nav-search input {
+    border: none;
+    padding: 8px 12px;
+    font-family: 'Montserrat', sans-serif;
+    background: transparent;
+    color: #fff; /* White text */
+}
+.nav-search input::placeholder {
+    color: #eee;
+}
+.navbar.scrolled .nav-search input {
+    color: #333; /* Dark text */
+}
+.navbar.scrolled .nav-search input::placeholder {
+    color: #777;
+}
+
+.nav-search input:focus {
+    outline: none;
+}
+
+.nav-search button {
+    border: none;
+    background: transparent;
+    padding: 0 10px;
+    cursor: pointer;
+    color: #fff; /* White icon */
+}
+.navbar.scrolled .nav-search button {
+    color: #555; /* Dark icon */
+}
+
+/* Sign In Button (Styled like your Main.css) */
+.nav-signin-btn {
+    text-decoration: none;
+    border-radius: 20px;
+    border: 1px solid #FFD200;
+    background-color: #FFD200; /* Your theme yellow */
+    color: #000000;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 10px 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in;
+}
+.nav-signin-btn:hover {
+    background-color: transparent;
+    border-color: #FFD200;
+    color: #FFD200; /* Text becomes yellow */
+}
+/* Adjust hover for scrolled state */
+.navbar.scrolled .nav-signin-btn:hover {
+    color: #FFD200;
+}
+
+
+/*
+--- 2. HERO SECTION STYLING ---
+*/
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* Full viewport height */
+    /* *** REPLACE THIS WITH YOUR "bg png" *** */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTQ4M3wwfDF8c2VhcmNofDV8fHRyYXZlbHxlbnwwfHx8fDE3MzExMzE2OTl8MA&ixlib=rb-4.0.3&q=80&w=1080');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+}
+.hero-content p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+.hero-btn {
+    /* Style based on your "get ur itenery" button */
+    display: inline-block;
+    margin-top: 1rem;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 1px solid #FFD200;
+    background-color: #FFD200;
+    color: #000;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 12px 45px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+.hero-btn:hover {
+    background-color: transparent;
+    color: #FFD200;
+}
+
+
+/*
+--- 3. RESPONSIVE (Mobile) ---
+*/
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: block; /* Show hamburger */
+    }
+
+    .nav-menu {
+        display: none; /* Hide menu by default */
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 0; /* Cover full screen */
+        left: 0;
+        padding: 6rem 1rem 2rem; /* Padding to avoid navbar */
+        height: 100vh; /* Full screen menu */
+        
+        /* Start with dark bg, as it's more common for mobile menus */
+        background-color: #222;
+        gap: 1.5rem;
+        
+        /* This class is toggled by JS */
+        /* When active, it will show */
+    }
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+    }
+    .nav-links li {
+        text-align: center;
+    }
+    .nav-links a,
+    .navbar.scrolled .nav-links a {
+        color: #fff; /* Always white text on mobile menu */
+        font-size: 1.2rem;
+    }
+
+    .nav-search {
+        width: 90%;
+        margin: 0 auto;
+        background: #444;
+        border: 1px solid #666;
+    }
+    .nav-search input {
+        width: 100%;
+        color: #fff;
+    }
+    .navbar.scrolled .nav-search {
+        background: #444;
+        border-color: #666;
+    }
+
+    .nav-signin-btn {
+        width: 90%;
+        text-align: center;
+        margin: 0 auto;
+    }
+}
